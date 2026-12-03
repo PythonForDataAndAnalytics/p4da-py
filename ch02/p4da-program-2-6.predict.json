@@ -1,0 +1,149 @@
+{
+  "schema": "cim3-predict/1",
+  "program": "ch02/p4da-program-2-6.py",
+  "title": "Calculating BMI",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "70"
+    },
+    {
+      "mode": "required",
+      "value": "154"
+    }
+  ],
+  "questions": [
+    {
+      "id": "height-type",
+      "type": "choose",
+      "after": {
+        "line": 4
+      },
+      "prompt": "You typed 70. What type of value does height hold now?",
+      "options": [
+        {
+          "text": "float"
+        },
+        {
+          "text": "str",
+          "feedback": "input() alone returns text (a str) -- but float() then converts that text into a number."
+        },
+        {
+          "text": "int",
+          "feedback": "70 looks like a whole number, but float() always produces a float: 70.0."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: input() returns the text '70', and float() turns it into the number 70.0."
+      },
+      "source": {
+        "section": "2.4",
+        "misconception": "The String-by-Default Constraint"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "silent",
+      "type": "true_false",
+      "before": {
+        "line": 8
+      },
+      "prompt": "Will anything appear in the console when this statement runs?",
+      "answer": {
+        "fixed": false
+      },
+      "feedback": {
+        "correct": "Right: assignment is silent. The result is stored in bmi; only print() displays it.",
+        "default": "Assignment only stores a value -- the screen stays the same until print() runs."
+      },
+      "source": {
+        "section": "2.2",
+        "misconception": "Silent Assignment vs. Active Display"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "precedence",
+      "type": "choose",
+      "before": {
+        "line": 8
+      },
+      "prompt": "In  weight / (height ** 2) * 703,  which part is calculated first?",
+      "options": [
+        {
+          "text": "height ** 2"
+        },
+        {
+          "text": "weight / height",
+          "feedback": "Parentheses come first, so height ** 2 is calculated before any division."
+        },
+        {
+          "text": "2 * 703",
+          "feedback": "Python never combines 2 and 703 here -- the 2 belongs to ** inside the parentheses."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: parentheses first, then / and * from left to right -- just as in algebra (PEMDAS)."
+      },
+      "source": {
+        "section": "2.5",
+        "misconception": "PEMDAS in Python"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "bmi-printed",
+      "type": "choose",
+      "before": {
+        "line": 11
+      },
+      "prompt": "What will be printed?",
+      "options": [
+        {
+          "text": "BMI = 22.094285714285714"
+        },
+        {
+          "text": "BMI = 22.09",
+          "feedback": "Python doesn't round for you: it prints every digit it has. round(bmi, 2) would give 22.09."
+        },
+        {
+          "text": "BMI = bmi",
+          "feedback": "bmi has no quotes, so Python prints its value, not its name."
+        }
+      ],
+      "answer": {
+        "from_run": "console_line"
+      },
+      "feedback": {
+        "correct": "Right: print() shows the label, a space, then bmi's full value."
+      },
+      "source": {
+        "section": "2.6",
+        "misconception": "Managing Precision Noise"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    }
+  ]
+}
