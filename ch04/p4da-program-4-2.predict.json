@@ -1,0 +1,170 @@
+{
+  "schema": "cim3-predict/1",
+  "program": "ch04/p4da-program-4-2.py",
+  "title": "Cumulating user-entered numbers",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "10"
+    },
+    {
+      "mode": "required",
+      "value": "20"
+    },
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "loop-back",
+      "type": "click_statement",
+      "after": {
+        "line": 12
+      },
+      "occurrence": 1,
+      "prompt": "The last statement of the loop body just ran. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: after the body, flow goes back to the while condition.",
+        "default": "The end of a while body always returns to the while condition (line 9) -- that's what makes it a loop."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "cumulate",
+      "type": "choose",
+      "before": {
+        "line": 10
+      },
+      "occurrence": 2,
+      "prompt": "Second pass: total is 10.0 and you entered 20. What will total be after this statement?",
+      "options": [
+        {
+          "text": "30.0"
+        },
+        {
+          "text": "20.0",
+          "feedback": "total = total + value adds to the running total -- it doesn't replace it."
+        },
+        {
+          "text": "10.0",
+          "feedback": "This statement changes total: the new total is the old total plus value."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "total"
+      },
+      "feedback": {
+        "correct": "Right: the running total grows by each value -- the cumulation pattern."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Cumulation Pattern"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "zero-not-yet-out",
+      "type": "click_statement",
+      "after": {
+        "line": 12
+      },
+      "occurrence": 2,
+      "prompt": "You just typed 0. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: entering 0 doesn't leave the loop by itself -- the condition has to be checked first.",
+        "default": "Even after typing 0, flow goes back to the while condition (line 9); only there does Python find out the loop should end."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "exit",
+      "type": "click_statement",
+      "after": {
+        "line": 9
+      },
+      "occurrence": 3,
+      "prompt": "value is 0, so  value != 0  is False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: when the condition is False, the whole body is skipped and flow continues after the loop.",
+        "default": "A False condition skips the body entirely -- the next statement is the first one after the loop (line 15)."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "count",
+      "type": "choose",
+      "before": {
+        "line": 16
+      },
+      "prompt": "You entered 10, 20 and 0. What will 'Number of values:' show?",
+      "options": [
+        {
+          "text": "2"
+        },
+        {
+          "text": "3",
+          "feedback": "The 0 ends the loop before count is increased -- it's not counted."
+        },
+        {
+          "text": "0",
+          "feedback": "count grew by 1 on each pass through the body -- two passes here."
+        }
+      ],
+      "answer": {
+        "from_run": "console_line"
+      },
+      "feedback": {
+        "correct": "Right: two passes through the body, so count is 2 -- the ending 0 isn't counted."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Loop Control Variable Three-Part Rule"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    }
+  ]
+}
