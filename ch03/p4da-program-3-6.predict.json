@@ -1,0 +1,98 @@
+{
+  "schema": "cim3-predict/1",
+  "program": "ch03/p4da-program-3-6.py",
+  "title": "Certificate of deposit -- two rates",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "500"
+    }
+  ],
+  "questions": [
+    {
+      "id": "condition",
+      "type": "true_false",
+      "before": {
+        "line": 7
+      },
+      "prompt": "You entered 500. Will  invest >= 1000  be True?",
+      "answer": {
+        "from_run": "condition"
+      },
+      "feedback": {
+        "correct": "Right: 500 is less than 1000, so the condition is False.",
+        "default": "500 >= 1000 is False -- a condition is always either True or False."
+      },
+      "source": {
+        "section": "3.1",
+        "misconception": "Logical Expression"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "next-statement",
+      "type": "click_statement",
+      "after": {
+        "line": 7
+      },
+      "prompt": "The condition was False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: the statement on line 8 is skipped -- with if/else, exactly one of the two blocks runs.",
+        "default": "When the condition is False, Python skips the if block and runs the else block: the statement on line 10."
+      },
+      "source": {
+        "section": "3.2",
+        "misconception": "Two-way Choice"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    },
+    {
+      "id": "rate",
+      "type": "choose",
+      "before": {
+        "line": 13
+      },
+      "prompt": "What value does interestRate hold now?",
+      "options": [
+        {
+          "text": "3.0"
+        },
+        {
+          "text": "3.25",
+          "feedback": "The statement on line 8 never ran -- the else block set interestRate to 3.0."
+        },
+        {
+          "text": "It has no value yet",
+          "feedback": "One of the two blocks always runs, so interestRate is always set -- here by the statement on line 10."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "interestRate"
+      },
+      "feedback": {
+        "correct": "Right: the else block ran, so interestRate is 3.0."
+      },
+      "source": {
+        "section": "3.2",
+        "misconception": "Two-way Choice"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-02: statement references"
+      }
+    }
+  ]
+}
