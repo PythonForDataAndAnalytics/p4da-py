@@ -83,6 +83,7 @@
     },
     {
       "id": "precedence",
+      "focus": "weight / (height ** 2) * 703",
       "type": "choose",
       "before": {
         "line": 8
