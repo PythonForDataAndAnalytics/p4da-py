@@ -1,7 +1,7 @@
 {
   "schema": "cim3-predict/1",
   "program": "ch03/p4da-program-3-6.py",
-  "title": "Certificate of deposit -- two rates",
+  "title": "Certificate of deposit — two rates",
   "inputs": [
     {
       "mode": "required",
@@ -15,11 +15,11 @@
       "before": {
         "line": 7
       },
-      "prompt": "You entered 500. Will  invest >= 1000  be True?",
+      "prompt": "You entered 500. Will this condition be True?",
       "options": [
         {
           "text": "Yes",
-          "feedback": "500 >= 1000 is False -- a condition is always either True or False, and 500 is less than 1000."
+          "feedback": "`500 >= 1000` is False — a condition is always either True or False, and 500 is less than 1000."
         },
         {
           "text": "No"
@@ -38,7 +38,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-04: answered Yes / No (was True / False); the answer fixed (the input is required: 500)"
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
       }
     },
     {
@@ -47,13 +47,13 @@
       "after": {
         "line": 7
       },
-      "prompt": "The condition was False. Click the statement that runs next.",
+      "prompt": "This condition was False. Click the statement that runs next.",
       "answer": {
         "from_run": "next_statement"
       },
       "feedback": {
-        "correct": "Right: the statement on line 8 is skipped -- with if/else, exactly one of the two blocks runs.",
-        "default": "When the condition is False, Python skips the if block and runs the else block: the statement on line 10."
+        "correct": "Right: the statement on line 8 is skipped — with `if`/`else`, exactly one of the two blocks runs.",
+        "default": "When the condition is False, Python skips the `if` block and runs the `else` block: the statement on line 10."
       },
       "source": {
         "section": "3.2",
@@ -62,7 +62,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-02: statement references"
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
       }
     },
     {
@@ -71,18 +71,18 @@
       "before": {
         "line": 13
       },
-      "prompt": "invest is 500.0 and interestRate is 3.0. What will endBalance be after this statement?",
+      "prompt": "`invest` is 500.0 and `interestRate` is 3.0. What will `endBalance` be after this statement?",
       "options": [
         {
           "text": "515.0"
         },
         {
           "text": "516.25",
-          "feedback": "That's the 3.25% rate, for investments of 1000 or more -- the else block set interestRate to 3.0."
+          "feedback": "That's the 3.25% rate, for investments of 1000 or more — the `else` block set `interestRate` to 3.0."
         },
         {
           "text": "500.0",
-          "feedback": "interestRate/100 is 0.03, so invest is multiplied by 1.03 -- the balance grows by 3%."
+          "feedback": "`interestRate/100` is 0.03, so `invest` is multiplied by 1.03 — the balance grows by 3%."
         }
       ],
       "answer": {
@@ -90,7 +90,7 @@
         "name": "endBalance"
       },
       "feedback": {
-        "correct": "Right: 500.0 * (1 + 3.0/100) = 515.0 -- the 3.0% rate from the else block."
+        "correct": "Right: `500.0 * (1 + 3.0/100)` is 515.0 — the 3.0% rate from the `else` block."
       },
       "source": {
         "section": "3.2",
@@ -99,7 +99,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-04: asks endBalance (was interestRate, which Names already showed)"
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
       }
     }
   ]
