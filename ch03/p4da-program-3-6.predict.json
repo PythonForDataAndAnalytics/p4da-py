@@ -58,31 +58,31 @@
       }
     },
     {
-      "id": "rate",
+      "id": "end-balance",
       "type": "choose",
       "before": {
         "line": 13
       },
-      "prompt": "What value does interestRate hold now?",
+      "prompt": "invest is 500.0 and interestRate is 3.0. What will endBalance be after this statement?",
       "options": [
         {
-          "text": "3.0"
+          "text": "515.0"
         },
         {
-          "text": "3.25",
-          "feedback": "The statement on line 8 never ran -- the else block set interestRate to 3.0."
+          "text": "516.25",
+          "feedback": "That's the 3.25% rate, for investments of 1000 or more -- the else block set interestRate to 3.0."
         },
         {
-          "text": "It has no value yet",
-          "feedback": "One of the two blocks always runs, so interestRate is always set -- here by the statement on line 10."
+          "text": "500.0",
+          "feedback": "interestRate/100 is 0.03, so invest is multiplied by 1.03 -- the balance grows by 3%."
         }
       ],
       "answer": {
         "from_run": "value_of",
-        "name": "interestRate"
+        "name": "endBalance"
       },
       "feedback": {
-        "correct": "Right: the else block ran, so interestRate is 3.0."
+        "correct": "Right: 500.0 * (1 + 3.0/100) = 515.0 -- the 3.0% rate from the else block."
       },
       "source": {
         "section": "3.2",
@@ -91,7 +91,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-02: statement references"
+        "updated": "2026-12-04: asks endBalance (was interestRate, which Names already showed)"
       }
     }
   ]
