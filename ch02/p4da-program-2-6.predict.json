@@ -16,10 +16,10 @@
     {
       "id": "height-type",
       "type": "choose",
-      "after": {
+      "before": {
         "line": 4
       },
-      "prompt": "You typed 70. What type of value does height hold now?",
+      "prompt": "You'll type 70. What type of value will height hold after this statement?",
       "options": [
         {
           "text": "float"
@@ -46,22 +46,30 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-02: statement references"
+        "updated": "2026-12-04: asked before line 4, so Names doesn't show the answer"
       }
     },
     {
       "id": "silent",
-      "type": "true_false",
+      "type": "choose",
       "before": {
         "line": 8
       },
       "prompt": "Will anything appear in the console when this statement runs?",
+      "options": [
+        {
+          "text": "Yes",
+          "feedback": "Assignment only stores a value -- the screen stays the same until print() runs."
+        },
+        {
+          "text": "No"
+        }
+      ],
       "answer": {
-        "fixed": false
+        "fixed": 1
       },
       "feedback": {
-        "correct": "Right: assignment is silent. The result is stored in bmi; only print() displays it.",
-        "default": "Assignment only stores a value -- the screen stays the same until print() runs."
+        "correct": "Right: assignment is silent. The result is stored in bmi; only print() displays it."
       },
       "source": {
         "section": "2.2",
@@ -70,7 +78,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-02: statement references"
+        "updated": "2026-12-04: answered Yes / No (was True / False)"
       }
     },
     {
