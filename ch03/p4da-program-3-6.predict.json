@@ -11,17 +11,25 @@
   "questions": [
     {
       "id": "condition",
-      "type": "true_false",
+      "type": "choose",
       "before": {
         "line": 7
       },
       "prompt": "You entered 500. Will  invest >= 1000  be True?",
+      "options": [
+        {
+          "text": "Yes",
+          "feedback": "500 >= 1000 is False -- a condition is always either True or False, and 500 is less than 1000."
+        },
+        {
+          "text": "No"
+        }
+      ],
       "answer": {
-        "from_run": "condition"
+        "fixed": 1
       },
       "feedback": {
-        "correct": "Right: 500 is less than 1000, so the condition is False.",
-        "default": "500 >= 1000 is False -- a condition is always either True or False."
+        "correct": "Right: 500 is less than 1000, so the condition is False."
       },
       "source": {
         "section": "3.1",
@@ -30,7 +38,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-02: statement references"
+        "updated": "2026-12-04: answered Yes / No (was True / False); the answer fixed (the input is required: 500)"
       }
     },
     {
