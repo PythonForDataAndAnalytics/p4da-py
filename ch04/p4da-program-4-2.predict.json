@@ -106,6 +106,31 @@
       }
     },
     {
+      "id": "zero-not-counted",
+      "type": "true_false",
+      "before": {
+        "line": 9
+      },
+      "occurrence": 3,
+      "prompt": "The loop is about to check value again, and value is 0. Will count be increased for this 0?",
+      "answer": {
+        "fixed": false
+      },
+      "feedback": {
+        "correct": "Right: the loop ends before its body runs, so the 0 is never counted -- that's why the program prints 2.",
+        "default": "No: value != 0 is False now, so the loop ends before its body runs -- the 0 is never counted, and the program prints 2."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Loop Control Variable Three-Part Rule"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-04: asks about the 0 (was 'Number of values:', which Names already showed as count = 2)"
+      }
+    },
+    {
       "id": "exit",
       "type": "click_statement",
       "after": {
@@ -123,42 +148,6 @@
       "source": {
         "section": "4.2",
         "misconception": "The while Flow Cycle"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-02: statement references"
-      }
-    },
-    {
-      "id": "count",
-      "type": "choose",
-      "before": {
-        "line": 16
-      },
-      "prompt": "You entered 10, 20 and 0. What will 'Number of values:' show?",
-      "options": [
-        {
-          "text": "2"
-        },
-        {
-          "text": "3",
-          "feedback": "The 0 ends the loop before count is increased -- it's not counted."
-        },
-        {
-          "text": "0",
-          "feedback": "count grew by 1 on each pass through the body -- two passes here."
-        }
-      ],
-      "answer": {
-        "from_run": "console_line"
-      },
-      "feedback": {
-        "correct": "Right: two passes through the body, so count is 2 -- the ending 0 isn't counted."
-      },
-      "source": {
-        "section": "4.2",
-        "misconception": "Loop Control Variable Three-Part Rule"
       },
       "provenance": {
         "generator": "authored",
