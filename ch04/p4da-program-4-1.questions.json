@@ -6,15 +6,26 @@
     {
       "id": "first-condition",
       "type": "choose",
-      "before": { "line": 8 },
+      "before": {
+        "line": 8
+      },
       "occurrence": 1,
       "prompt": "The first time it's checked, will this condition be True?",
       "options": [
-        { "text": "Yes" },
-        { "text": "No", "feedback": "i starts at 1 and n is 5: 1 <= 5 is True." }
+        {
+          "text": "Yes"
+        },
+        {
+          "text": "No",
+          "feedback": "i starts at 1 and n is 5: 1 <= 5 is True."
+        }
       ],
-      "answer": { "fixed": 0 },
-      "feedback": { "correct": "Right: 1 <= 5, so the loop's body runs." }
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: 1 <= 5, so the loop's body runs."
+      }
     },
     {
       "id": "up-to-10",
@@ -22,9 +33,25 @@
       "guidance": "explicit",
       "prompt": "Change the program so the table goes up to 10.",
       "controls": [
-        { "id": "n", "control": "fill", "anchor": { "line": 5, "text": "5" }, "answers": ["10"] }
+        {
+          "id": "n",
+          "control": "fill",
+          "anchor": {
+            "line": 5,
+            "text": "5"
+          },
+          "answers": [
+            "10"
+          ]
+        }
       ],
-      "check": { "key": true }
+      "feedback": {
+        "correct": "Right: **n** is the table's last value, so `n = 10` makes it go up to 10.",
+        "default": "The loop runs while `i <= n` -- so **n** decides the last row."
+      },
+      "check": {
+        "key": true
+      }
     },
     {
       "id": "fourth-power",
@@ -33,9 +60,26 @@
       "starts_from": "up-to-10",
       "prompt": "Add a column for the 4th power.",
       "controls": [
-        { "id": "col4", "control": "fill", "anchor": { "line": 10, "after": "i**3" }, "answers": [", i**4", ", i ** 4"] }
+        {
+          "id": "col4",
+          "control": "fill",
+          "anchor": {
+            "line": 10,
+            "after": "i**3"
+          },
+          "answers": [
+            ", i**4",
+            ", i ** 4"
+          ]
+        }
       ],
-      "check": { "key": true }
+      "feedback": {
+        "correct": "Right: each value printed is one more item in `print(...)`, separated by a comma.",
+        "default": "Add one more item to the `print(...)`: a comma, then `i**4`."
+      },
+      "check": {
+        "key": true
+      }
     },
     {
       "id": "plus-equals",
@@ -43,9 +87,54 @@
       "guidance": "hidden",
       "prompt": "Write the increment another way, using +=.",
       "controls": [
-        { "id": "inc", "control": "fill", "anchor": { "line": 13, "text": "i = i + 1" }, "answers": ["i += 1"] }
+        {
+          "id": "inc",
+          "control": "fill",
+          "anchor": {
+            "line": 13,
+            "text": "i = i + 1"
+          },
+          "answers": [
+            "i += 1"
+          ]
+        }
       ],
-      "check": { "key": true }
+      "feedback": {
+        "correct": "Right: `i += 1` adds 1 to i, the same as `i = i + 1`.",
+        "default": "`+=` adds to a variable in place: `i += 1`."
+      },
+      "check": {
+        "key": true
+      }
+    },
+    {
+      "id": "stop-before-n",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the condition so the table stops before n.",
+      "controls": [
+        {
+          "id": "op",
+          "control": "dropdown",
+          "anchor": {
+            "line": 8,
+            "text": "<="
+          },
+          "options": [
+            "<",
+            "<=",
+            "=="
+          ],
+          "answer": 0
+        }
+      ],
+      "feedback": {
+        "correct": "Right: with `<`, the loop stops before i reaches n.",
+        "default": "`<=` includes n; `==` would stop at once (1 isn't 5)."
+      },
+      "check": {
+        "key": true
+      }
     }
   ]
 }
