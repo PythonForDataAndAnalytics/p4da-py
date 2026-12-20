@@ -1,0 +1,51 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-1.py",
+  "title": "Squares and cubes (draft bank for testing)",
+  "questions": [
+    {
+      "id": "first-condition",
+      "type": "choose",
+      "before": { "line": 8 },
+      "occurrence": 1,
+      "prompt": "The first time it's checked, will this condition be True?",
+      "options": [
+        { "text": "Yes" },
+        { "text": "No", "feedback": "i starts at 1 and n is 5: 1 <= 5 is True." }
+      ],
+      "answer": { "fixed": 0 },
+      "feedback": { "correct": "Right: 1 <= 5, so the loop's body runs." }
+    },
+    {
+      "id": "up-to-10",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the program so the table goes up to 10.",
+      "controls": [
+        { "id": "n", "control": "fill", "anchor": { "line": 5, "text": "5" }, "answers": ["10"] }
+      ],
+      "check": { "key": true }
+    },
+    {
+      "id": "fourth-power",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "starts_from": "up-to-10",
+      "prompt": "Add a column for the 4th power.",
+      "controls": [
+        { "id": "col4", "control": "fill", "anchor": { "line": 10, "after": "i**3" }, "answers": [", i**4", ", i ** 4"] }
+      ],
+      "check": { "key": true }
+    },
+    {
+      "id": "plus-equals",
+      "kind": "modify-change",
+      "guidance": "hidden",
+      "prompt": "Write the increment another way, using +=.",
+      "controls": [
+        { "id": "inc", "control": "fill", "anchor": { "line": 13, "text": "i = i + 1" }, "answers": ["i += 1"] }
+      ],
+      "check": { "key": true }
+    }
+  ]
+}
