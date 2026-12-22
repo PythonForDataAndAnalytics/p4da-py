@@ -1,0 +1,167 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-2.py",
+  "title": "Cumulating user-entered numbers",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "10"
+    },
+    {
+      "mode": "required",
+      "value": "20"
+    },
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "loop-back",
+      "type": "click_statement",
+      "after": {
+        "line": 12
+      },
+      "occurrence": 1,
+      "prompt": "You entered 20, and the loop body has finished. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: after the body, flow goes back to the `while` condition.",
+        "default": "The end of a `while` body always returns to the `while` condition (line 9) — that's what makes it a loop."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
+      }
+    },
+    {
+      "id": "cumulate",
+      "type": "choose",
+      "before": {
+        "line": 10
+      },
+      "occurrence": 2,
+      "prompt": "Second pass: `total` is 10.0, and you entered 20. What will `total` be after this statement?",
+      "options": [
+        {
+          "text": "30.0"
+        },
+        {
+          "text": "20.0",
+          "feedback": "`total = total + value` adds to the running total — it doesn't replace it."
+        },
+        {
+          "text": "10.0",
+          "feedback": "This statement changes `total`: the new `total` is the old `total` plus `value`."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "total"
+      },
+      "feedback": {
+        "correct": "Right: the running total grows by each value — the cumulation pattern."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Cumulation Pattern"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
+      }
+    },
+    {
+      "id": "zero-not-yet-out",
+      "type": "click_statement",
+      "after": {
+        "line": 12
+      },
+      "occurrence": 2,
+      "prompt": "You entered 0. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: entering 0 doesn't leave the loop by itself — the condition has to be checked first.",
+        "default": "Even after you enter 0, flow goes back to the `while` condition (line 9); only there does Python find out the loop should end."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
+      }
+    },
+    {
+      "id": "zero-not-counted",
+      "type": "choose",
+      "before": {
+        "line": 9
+      },
+      "occurrence": 3,
+      "prompt": "`value` is 0, and this condition is about to be checked. Will `count` be increased for this 0?",
+      "options": [
+        {
+          "text": "Yes",
+          "feedback": "`value != 0` is False now, so the loop ends before its body runs — the 0 is never counted, and the program prints 2."
+        },
+        {
+          "text": "No"
+        }
+      ],
+      "answer": {
+        "fixed": 1
+      },
+      "feedback": {
+        "correct": "Right: the loop ends before its body runs, so the 0 is never counted — that's why the program prints 2."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Loop Control Variable Three-Part Rule"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
+      }
+    },
+    {
+      "id": "exit",
+      "type": "click_statement",
+      "after": {
+        "line": 9
+      },
+      "occurrence": 3,
+      "prompt": "`value` is 0, so this condition is False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: when the condition is False, the whole body is skipped and flow continues after the loop.",
+        "default": "A False condition skips the body entirely — the next statement is the first one after the loop (line 15)."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
+      }
+    }
+  ]
+}

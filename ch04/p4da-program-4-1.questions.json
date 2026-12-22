@@ -46,11 +46,12 @@
         }
       ],
       "feedback": {
-        "correct": "Right: **n** is the table's last value, so `n = 10` makes it go up to 10.",
+        "correct": "Right: **n** is the table's last value, so the table now goes up to 10.",
         "default": "The loop runs while `i <= n` -- so **n** decides the last row."
       },
       "check": {
-        "key": true
+        "key": true,
+        "run": "output"
       }
     },
     {
@@ -78,7 +79,8 @@
         "default": "Add one more item to the `print(...)`: a comma, then `i**4`."
       },
       "check": {
-        "key": true
+        "key": true,
+        "run": "output"
       }
     },
     {
