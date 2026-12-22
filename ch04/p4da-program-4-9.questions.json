@@ -1,0 +1,129 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-9.py",
+  "title": "CD balances with for (fix, predict, change)",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "1234"
+    },
+    {
+      "mode": "required",
+      "value": "3"
+    },
+    {
+      "mode": "required",
+      "value": "5"
+    }
+  ],
+  "questions": [
+    {
+      "id": "fix-two-bugs",
+      "kind": "modify-fix",
+      "guidance": "explicit",
+      "prompt": "This program has two bugs: one stops it from running, and one keeps the balance from ever growing. Fix both.",
+      "start": {
+        "replace": [
+          {
+            "line": 16,
+            "text": "years+1):",
+            "with": "years+1)"
+          },
+          {
+            "line": 23,
+            "text": "balance = end",
+            "with": "balance = initial"
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "colon",
+          "control": "fill",
+          "anchor": {
+            "line": 16,
+            "after": "years+1)"
+          },
+          "answers": [
+            ":"
+          ]
+        },
+        {
+          "id": "rollover",
+          "control": "fill",
+          "anchor": {
+            "line": 23,
+            "text": "initial"
+          },
+          "answers": [
+            "end"
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: a `for` statement ends with a colon `:`, and each year starts from the previous year's end balance -- `balance = end`.",
+        "default": "A `for` statement needs its colon `:`; and at the end of each pass, `balance` should become that year's `end`."
+      },
+      "check": {
+        "key": true,
+        "run": "output"
+      }
+    },
+    {
+      "id": "first-interest",
+      "type": "choose",
+      "before": {
+        "line": 17
+      },
+      "occurrence": 1,
+      "prompt": "First pass: `balance` is 1234 and the rate is 5%. What will `interestEarned` be after this statement?",
+      "options": [
+        {
+          "text": "61"
+        },
+        {
+          "text": "61.7",
+          "feedback": "`int()` drops the fraction: 61.7 becomes 61."
+        },
+        {
+          "text": "62",
+          "feedback": "`int()` doesn't round to the nearest whole number -- it drops the fraction."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "interestEarned"
+      },
+      "feedback": {
+        "correct": "Right: 1234 * 0.05 is 61.7, and `int()` drops the fraction -- 61."
+      }
+    },
+    {
+      "id": "round-interest",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the program so interest is rounded to the nearest dollar, not rounded down.",
+      "controls": [
+        {
+          "id": "rounding",
+          "control": "fill",
+          "anchor": {
+            "line": 17,
+            "text": "int(balance * interestRateDecimal)"
+          },
+          "answers": [
+            "round(balance * interestRateDecimal)"
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: `round()` goes to the nearest whole number -- 61.7 becomes 62.",
+        "default": "`int()` drops the fraction; `round()` rounds to the nearest whole number."
+      },
+      "check": {
+        "key": true,
+        "run": "output"
+      }
+    }
+  ]
+}
