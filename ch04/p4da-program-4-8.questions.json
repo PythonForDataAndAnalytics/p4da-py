@@ -1,0 +1,64 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-8.py",
+  "title": "Squares and cubes with for (test bank: checking by running)",
+  "questions": [
+    {
+      "id": "rows-10",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the program so the table has 10 rows.",
+      "controls": [
+        {
+          "id": "n",
+          "control": "fill",
+          "anchor": { "line": 2, "text": "5" },
+          "answers": ["10"]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: **n** is the number of rows, and `range(1, n+1)` goes from 1 to n.",
+        "default": "`range(1, n+1)` stops just before n+1 -- so **n** decides the last row."
+      },
+      "check": { "key": true, "run": "output" }
+    },
+    {
+      "id": "count-down",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the range so the table counts down, from n to 1.",
+      "controls": [
+        {
+          "id": "args",
+          "control": "fill",
+          "anchor": { "line": 4, "text": "1, n+1" },
+          "answers": ["n, 0, -1"]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: with a step of -1, `range` counts down -- and stops just before its stop value.",
+        "default": "`range(start, stop, step)` counts down with a negative step, and stops just BEFORE stop: `range(n, 0, -1)`."
+      },
+      "check": { "key": true, "run": "output" }
+    },
+    {
+      "id": "fourth-power",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Add a column for the 4th power.",
+      "controls": [
+        {
+          "id": "col4",
+          "control": "fill",
+          "anchor": { "line": 5, "after": "i**3" },
+          "answers": [", i**4"]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: each value printed is one more item in `print(...)`, separated by a comma.",
+        "default": "Add one more item to the `print(...)`: a comma, then the 4th power of i."
+      },
+      "check": { "key": true, "run": "output" }
+    }
+  ]
+}
