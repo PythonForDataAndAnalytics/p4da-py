@@ -1,7 +1,7 @@
 {
   "schema": "cim3-questions/1",
   "program": "ch02/p4da-program-2-7.py",
-  "title": "Sales change (reorder, change) -- F-B1b showcase, local test only",
+  "title": "Sales change (reorder, change) -- F-B1c showcase",
   "inputs": [
     {
       "mode": "required",
@@ -16,15 +16,15 @@
     {
       "id": "reorder-ipo",
       "kind": "modify-fix",
-      "prompt": "The statements of this program are out of order. Put each one back under the right comment, in the right order, so the program works.",
+      "prompt": "The lines of this program, comments included, are out of order. Put them back -- each comment above its statements -- so the program gives the sample session.",
       "start": {
-        "order": [12, 8, 5, 13, 4, 9]
+        "order": [11, 8, 4, 6, 3, 13, 9, 10, 7, 12, 5]
       },
       "tries": 2,
       "sample": true,
       "feedback": {
-        "correct": "Right: inputs first, then the calculations, then the display -- input, processing, output.",
-        "default": "Each statement goes under its comment: the two inputs, then the calculations (`salesChange` before `salesChangePct`, which uses it), then the two `print()` calls."
+        "correct": "Right: inputs first, then the calculations, then the display -- input, processing, output -- each under its own comment.",
+        "default": "The comments head the sections: inputs (`salesHistory` before `salesProjected`, as the prompts show), then the calculations (`salesChange` before `salesChangePct`, which uses it), then the two `print()` calls."
       },
       "check": {
         "key": true,
