@@ -21,6 +21,7 @@
         "order": [12, 8, 5, 13, 4, 9]
       },
       "tries": 2,
+      "sample": true,
       "feedback": {
         "correct": "Right: inputs first, then the calculations, then the display -- input, processing, output.",
         "default": "Each statement goes under its comment: the two inputs, then the calculations (`salesChange` before `salesChangePct`, which uses it), then the two `print()` calls."
