@@ -21,6 +21,7 @@
       "id": "fix-two-bugs",
       "kind": "modify-fix",
       "guidance": "explicit",
+      "tries": 3,
       "prompt": "This program has two bugs: one stops it from running, and one keeps the balance from ever growing. Fix both.",
       "start": {
         "replace": [
